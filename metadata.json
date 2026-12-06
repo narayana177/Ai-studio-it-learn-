@@ -1,0 +1,6 @@
+{
+  "name": "IT Learn",
+  "description": "Diploma Student Learning and Study Platform — Learn • Practice • Grow. Powered by Narayana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

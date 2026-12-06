@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator role record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin email address" },
+        "role": { "type": "string", "enum": ["ADMIN"], "description": "Assigned role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "StudyRoom": {
+      "title": "StudyRoom",
+      "description": "Subject-based Group Study room.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "branchCode": { "type": "string" },
+        "curriculumCode": { "type": "string" },
+        "semester": { "type": "integer" },
+        "subjectCode": { "type": "string" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "memberCount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "branchCode", "curriculumCode", "semester", "subjectCode",
+        "description", "createdBy", "memberCount", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "StudyMessage": {
+      "title": "StudyMessage",
+      "description": "Real-time message in a Group Study room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "branchCode": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["DISCUSSION", "QUESTION", "ANNOUNCEMENT"] },
+        "body": { "type": "string" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId", "senderId", "senderName", "branchCode", "messageType",
+        "body", "flagged", "createdAt", "updatedAt"
+      ]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User moderation report for Group Study messages.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reporterId", "roomId", "messageId", "targetUserId",
+        "reason", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Per-user blocked sender record for Group Study moderation.",
+      "type": "object",
+      "properties": {
+        "blockedUserId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUserId", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official study material or academic announcement posted by an Admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "branchCode": { "type": "string" },
+        "curriculumCode": { "type": "string" },
+        "authorId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "body", "branchCode", "curriculumCode",
+        "authorId", "published", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server-assigned administrator identities."
+    },
+    "/study_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/StudyRoom" },
+      "description": "Subject-based Group Study rooms."
+    },
+    "/study_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/StudyMessage" },
+      "description": "Real-time messages inside a Group Study room."
+    },
+    "/content_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Moderation reports submitted by students."
+    },
+    "/users/{userId}/blocked_users/{blockedUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Per-user blocked sender list."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Published academic announcements managed by Admins."
+    }
+  }
+}

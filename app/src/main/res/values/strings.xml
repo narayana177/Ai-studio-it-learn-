@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">IT Learn</string>
+    <string name="app_tagline">Learn • Practice • Grow</string>
+    <string name="footer_branding">Powered by Narayana</string>
+    <string name="syllabus_coming_soon">Syllabus content will be added soon.</string>
+    <string name="scanned_pdf_notice">Text extraction unavailable for scanned PDFs (requires server-side OCR).</string>
+    <string name="no_transcript_notice">Transcript unavailable for this video. Spoken audio is not indexed.</string>
+</resources>
